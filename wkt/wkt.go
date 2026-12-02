@@ -80,7 +80,7 @@ func UnmarshalEWKT(data []byte, limits geo.Limits) (geo.Geometry, error) {
 	} else {
 		crs, _ = geo.NewCRS(int32(srid), fmt.Sprintf("EPSG:%d", srid))
 	}
-	return Unmarshal(data[separator+1:], crs, limits)
+	return Unmarshal(data[separator+1:], crs, limits) //nolint:nilaway // IndexByte found the separator above, so data is non-empty.
 }
 
 // parser borrows data only for the call. Its depth counter applies to

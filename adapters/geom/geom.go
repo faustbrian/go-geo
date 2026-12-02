@@ -102,7 +102,7 @@ func validateLayoutAndSRID(value geom.T) error {
 			Reason:    "only the two-dimensional XY layout is supported",
 		}
 	}
-	srid := value.SRID()
+	srid := value.SRID() //nolint:nilaway // both callers are in FromGoGeom, after nilGeometry rejected nil and typed-nil values.
 	if err := validateSRIDRange(srid); err != nil {
 		return err
 	}

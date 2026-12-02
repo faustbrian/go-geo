@@ -20,6 +20,9 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	if roundTrip == nil {
+		panic("ToGoGeom returned no geometry")
+	}
 	fmt.Printf("type: %s, SRID: %d, layout: %s\n",
 		owned.Type(), roundTrip.SRID(), roundTrip.Layout())
 }

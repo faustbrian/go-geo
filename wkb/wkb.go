@@ -382,7 +382,7 @@ func appendGeometry(
 	includeSRID bool,
 ) ([]byte, error) {
 	result = appendByteOrder(result, order)
-	kind := geometryCode(geometry.Type())
+	kind := geometryCode(geometry.Type()) //nolint:nilaway // callers pass CloneGeometry output after its error check or children of a collection whose constructor stored only non-nil cloneGeometry results.
 	rawType := kind
 	if includeSRID {
 		rawType |= flagSRID

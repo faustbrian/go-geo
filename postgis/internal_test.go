@@ -115,8 +115,13 @@ func TestScanRejectsOversizedWireValuesBeforeConversion(t *testing.T) {
 	checkLimit("Value.Scan(hex bytes)", value.Scan(oversizedHex))
 	checkLimit("Value.Scan(hex string)", value.Scan(string(oversizedHex)))
 	checkLimit("Value.Scan(prefixed hex string)", value.Scan(`\x`+string(oversizedHex)))
-	checkLimit("pgx binary Scan", codec.PlanScan(nil, 0, pgtype.BinaryFormatCode, &value).Scan(oversizedBinary, &value))
-	checkLimit("pgx text Scan", codec.PlanScan(nil, 0, pgtype.TextFormatCode, &value).Scan(oversizedHex, &value))
+	binaryScan := codec.PlanScan(nil, 0, pgtype.BinaryFormatCode, &value)
+	textScan := codec.PlanScan(nil, 0, pgtype.TextFormatCode, &value)
+	if binaryScan == nil || textScan == nil {
+		t.Fatal("PlanScan() returned no plan")
+	}
+	checkLimit("pgx binary Scan", binaryScan.Scan(oversizedBinary, &value))
+	checkLimit("pgx text Scan", textScan.Scan(oversizedHex, &value))
 	_, err := codec.DecodeValue(nil, 0, pgtype.TextFormatCode, oversizedHex)
 	checkLimit("Codec.DecodeValue", err)
 	_, err = codec.DecodeDatabaseSQLValue(nil, 0, pgtype.BinaryFormatCode, oversizedBinary)
@@ -181,6 +186,9 @@ func TestEncodeAndScanPlansCoverEverySupportedValue(t *testing.T) {
 	binaryPlan := codec.PlanEncode(nil, 0, pgtype.BinaryFormatCode, value)
 	textPlan := codec.PlanEncode(nil, 0, pgtype.TextFormatCode, &value)
 	geometryPlan := codec.PlanEncode(nil, 0, pgtype.BinaryFormatCode, geo.Geometry(point))
+	if binaryPlan == nil || textPlan == nil || geometryPlan == nil {
+		t.Fatal("PlanEncode() returned no plan")
+	}
 	for name, test := range map[string]struct {
 		plan  pgtype.EncodePlan
 		value any
@@ -230,6 +238,9 @@ func TestEncodeAndScanPlansCoverEverySupportedValue(t *testing.T) {
 		"text":   {format: pgtype.TextFormatCode, source: append([]byte(`\x`), textBytes...)},
 	} {
 		plan := codec.PlanScan(nil, 0, test.format, &Value{})
+		if plan == nil {
+			t.Fatalf("%s PlanScan() returned no plan", name)
+		}
 		var scanned Value
 		if scanErr := plan.Scan(test.source, &scanned); scanErr != nil {
 			t.Fatalf("%s Scan() error = %v", name, scanErr)
