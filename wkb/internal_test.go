@@ -141,7 +141,7 @@ func TestCountUsesTheExactRemainingByteBudget(t *testing.T) {
 			}
 			continue
 		}
-		if test.wantError == geo.ErrTopology {
+		if errors.Is(test.wantError, geo.ErrTopology) {
 			if !errors.Is(err, geo.ErrTopology) {
 				t.Fatalf("%s error = %v", test.name, err)
 			}

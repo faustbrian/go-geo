@@ -711,7 +711,7 @@ func TestTypedErrorContracts(t *testing.T) {
 	}
 	cause := errors.New("cause")
 	encoding := &EncodingError{Format: "binary", Problem: "bad", Cause: cause}
-	if !errors.Is(encoding, cause) || encoding.Unwrap() != cause {
+	if !errors.Is(encoding, cause) || encoding.Unwrap() != cause { //nolint:errorlint // the exact cause value is the asserted contract
 		t.Fatal("EncodingError did not preserve its cause")
 	}
 }

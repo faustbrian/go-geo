@@ -17,8 +17,8 @@ func TestRoundTripPreservesGeometryAndSRID(t *testing.T) {
 
 	point := mustPoint(t, 24.9384, 60.1699)
 	adapted, err := gogeom.ToGoGeom(point)
-	if err != nil {
-		t.Fatalf("ToGoGeom() error = %v", err)
+	if err != nil || adapted == nil {
+		t.Fatalf("ToGoGeom() = %v, %v", adapted, err)
 	}
 	if adapted.SRID() != 4326 {
 		t.Fatalf("ToGoGeom() SRID = %d, want 4326", adapted.SRID())

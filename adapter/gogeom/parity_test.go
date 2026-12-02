@@ -407,36 +407,36 @@ func assertErrorsEquivalent(t *testing.T, oldErr, newErr error) {
 		t.Fatalf("causes differ: (%T %v, %T %v)", oldCause, oldCause, newCause, newCause)
 	}
 	var encoding *geo.EncodingError
-	if errors.As(oldErr, &encoding) && encoding.Problem == "cannot encode geom EWKB" && oldCause != newCause {
+	if errors.As(oldErr, &encoding) && encoding.Problem == "cannot encode geom EWKB" && oldCause != newCause { //nolint:errorlint // adapter parity requires the identical error type and value
 		t.Fatalf("cause identity differs: (%p, %p)", oldCause, newCause)
 	}
 }
 
 func assertErrorFieldsEquivalent(t *testing.T, oldErr, newErr error) {
 	t.Helper()
-	switch oldTyped := oldErr.(type) {
+	switch oldTyped := oldErr.(type) { //nolint:errorlint // adapter parity requires the identical error type and value
 	case *geo.EncodingError:
-		newTyped, ok := newErr.(*geo.EncodingError)
+		newTyped, ok := newErr.(*geo.EncodingError) //nolint:errorlint // adapter parity requires the identical error type and value
 		if !ok || oldTyped.Format != newTyped.Format || oldTyped.Problem != newTyped.Problem {
 			t.Fatalf("encoding error fields differ: (%#v, %#v)", oldErr, newErr)
 		}
 	case *geo.TopologyError:
-		newTyped, ok := newErr.(*geo.TopologyError)
+		newTyped, ok := newErr.(*geo.TopologyError) //nolint:errorlint // adapter parity requires the identical error type and value
 		if !ok || *oldTyped != *newTyped {
 			t.Fatalf("topology error fields differ: (%#v, %#v)", oldErr, newErr)
 		}
 	case *geo.UnsupportedError:
-		newTyped, ok := newErr.(*geo.UnsupportedError)
+		newTyped, ok := newErr.(*geo.UnsupportedError) //nolint:errorlint // adapter parity requires the identical error type and value
 		if !ok || *oldTyped != *newTyped {
 			t.Fatalf("unsupported error fields differ: (%#v, %#v)", oldErr, newErr)
 		}
 	case *geo.CRSError:
-		newTyped, ok := newErr.(*geo.CRSError)
+		newTyped, ok := newErr.(*geo.CRSError) //nolint:errorlint // adapter parity requires the identical error type and value
 		if !ok || *oldTyped != *newTyped {
 			t.Fatalf("CRS error fields differ: (%#v, %#v)", oldErr, newErr)
 		}
 	default:
-		if !reflect.DeepEqual(oldErr, newErr) {
+		if !reflect.DeepEqual(oldErr, newErr) { //nolint:govet // deepequalerrors: adapter parity requires structurally identical errors
 			t.Fatalf("error fields differ: (%#v, %#v)", oldErr, newErr)
 		}
 	}
@@ -448,7 +448,7 @@ func assertCollectionFault(t *testing.T, err, category error, problem string) {
 		t.Fatalf("error = %v, want category %v", err, category)
 	}
 	switch category {
-	case geo.ErrEncoding:
+	case geo.ErrEncoding: //nolint:errorlint // category is one of the exact sentinel values the caller passes
 		var typed *geo.EncodingError
 		if !errors.As(err, &typed) || typed.Format != "geom adapter" || typed.Problem != problem {
 			t.Fatalf("error = %#v, want encoding problem %q", err, problem)

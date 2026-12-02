@@ -130,8 +130,8 @@ func TestFromGoGeomAppliesInclusiveLimits(t *testing.T) {
 		t.Fatalf("exact point limit: %v", err)
 	}
 	upstream, err := geogeom.ToGoGeom(converted)
-	if err != nil {
-		t.Fatalf("ToGoGeom(): %v", err)
+	if err != nil || upstream == nil {
+		t.Fatalf("ToGoGeom() = %v, %v", upstream, err)
 	}
 	if upstream.SRID() != 4326 || upstream.Layout() != geom.XY {
 		t.Fatalf("round trip = layout %v, SRID %d", upstream.Layout(), upstream.SRID())
@@ -181,8 +181,8 @@ func TestConversionsDoNotRetainMutableAliases(t *testing.T) {
 	}
 
 	returned, err := geogeom.ToGoGeom(owned)
-	if err != nil {
-		t.Fatal(err)
+	if err != nil || returned == nil {
+		t.Fatalf("ToGoGeom() = %v, %v", returned, err)
 	}
 	returned.FlatCoords()[0] = 1
 	if point.Coordinate().Longitude().Degrees() != 24.9384 {
@@ -469,10 +469,10 @@ func assertEncodingError(t *testing.T, err error, problem string, cause error) {
 	if !errors.As(err, &typed) {
 		t.Fatalf("error type = %T, want *geo.EncodingError", err)
 	}
-	if typed.Format != "geom adapter" || typed.Problem != problem || typed.Cause != cause {
+	if typed.Format != "geom adapter" || typed.Problem != problem || typed.Cause != cause { //nolint:errorlint // the exact cause value is the asserted contract
 		t.Fatalf("error = %#v", typed)
 	}
-	if !errors.Is(err, geo.ErrEncoding) || typed.Unwrap() != cause {
+	if !errors.Is(err, geo.ErrEncoding) || typed.Unwrap() != cause { //nolint:errorlint // the exact cause value is the asserted contract
 		t.Fatalf("error classification/cause = %v/%v", err, typed.Unwrap())
 	}
 	want := "geo: invalid geom adapter encoding: " + problem
@@ -487,7 +487,7 @@ func assertWrappedEncodingError(t *testing.T, err error, problem string) {
 	if !errors.As(err, &typed) || typed.Format != "geom adapter" || typed.Problem != problem || typed.Cause == nil {
 		t.Fatalf("error = %#v, want wrapped encoding error %q", err, problem)
 	}
-	if errors.Unwrap(err) != typed.Cause || !errors.Is(err, geo.ErrEncoding) {
+	if errors.Unwrap(err) != typed.Cause || !errors.Is(err, geo.ErrEncoding) { //nolint:errorlint // the exact cause value is the asserted contract
 		t.Fatalf("cause/category = (%v, %v)", errors.Unwrap(err), err)
 	}
 }
