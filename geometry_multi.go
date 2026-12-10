@@ -273,6 +273,9 @@ func (multi MultiPolygon) geometryDepth() int { return 1 }
 // GeometryCollection is an immutable, possibly empty heterogeneous collection
 // in one CRS.
 type GeometryCollection struct {
+	// geometries holds only the immutable value geometries that
+	// cloneGeometry made when the collection was built, so they are shared
+	// as they are rather than cloned again.
 	geometries []Geometry
 	crs        CRS
 	points     int
@@ -349,16 +352,13 @@ func (collection GeometryCollection) At(index int) (Geometry, bool) {
 	if index < 0 || index >= len(collection.geometries) {
 		return nil, false
 	}
-	geometry, _ := cloneGeometry(collection.geometries[index])
-	return geometry, true
+	return collection.geometries[index], true
 }
 
 // Geometries returns owned copies of all direct child geometries.
 func (collection GeometryCollection) Geometries() []Geometry {
 	result := make([]Geometry, len(collection.geometries))
-	for index, geometry := range collection.geometries {
-		result[index], _ = cloneGeometry(geometry)
-	}
+	copy(result, collection.geometries)
 	return result
 }
 

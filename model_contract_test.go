@@ -193,6 +193,19 @@ func TestGeometryModelAccessorsCloneAndEquality(t *testing.T) {
 	if got, ok := collection.At(0); !ok || !EqualGeometry(got, point) {
 		t.Fatal("collection At(0) returned the wrong geometry")
 	}
+	children := collection.Geometries()
+	for index, child := range children {
+		if got, ok := collection.At(index); !ok || !EqualGeometry(got, child) {
+			t.Fatalf("Geometries()[%d] differs from At(%d)", index, index)
+		}
+	}
+	children[0] = line
+	if got, _ := collection.At(0); !EqualGeometry(got, point) {
+		t.Fatal("changing the Geometries() slice changed the collection")
+	}
+	if empty := (GeometryCollection{}).Geometries(); empty == nil || len(empty) != 0 {
+		t.Fatal("an empty collection's Geometries() is not an empty slice")
+	}
 
 	geometries := []Geometry{
 		point, line, polygon, multiPoint, multiLine, multiPolygon, collection,
