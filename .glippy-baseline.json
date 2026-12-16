@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "integer-division-before-conversion",
+      "path": "adapter/gogeom/benchmark_test.go",
+      "message_key": "integer-division-before-conversion",
+      "source_fingerprint": "446ddb44e1f704597cd0ef884e96b527c0466fbb5262e44bcd5b5fe3cb89e2cd",
+      "count": 2
+    },
+    {
+      "rule_id": "integer-division-before-conversion",
+      "path": "adapter/gogeom/benchmark_test.go",
+      "message_key": "integer-division-before-conversion",
+      "source_fingerprint": "9c79faa1314cca63338acec37237a7bdf28968e556a3877a9c5aaa2be4a364a5",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "adapter/gogeom/fuzz_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "4b9a9ed03bddc49ec187468978510f7920e8c811d8c5ae31ca21b20fcd2d594d",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "adapter/gogeom/fuzz_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "4b9a9ed03bddc49ec187468978510f7920e8c811d8c5ae31ca21b20fcd2d594d",
+      "count": 1
+    },
+    {
+      "rule_id": "deep-equal-errors",
+      "path": "adapter/gogeom/parity_test.go",
+      "message_key": "deepequalerrors",
+      "source_fingerprint": "a29aa3f5daeb2d8e3d068cb220279a3c842c253b686af9b201f2ad35b2bec9f5",
+      "count": 1
+    },
+    {
+      "rule_id": "integer-division-before-conversion",
+      "path": "adapters/geom/benchmark_test.go",
+      "message_key": "integer-division-before-conversion",
+      "source_fingerprint": "7769d428bf6bb7923b7a0e89064da5991fdea3f225f3c2600852caceb1e649e7",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "adapters/geom/fuzz_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "4b9a9ed03bddc49ec187468978510f7920e8c811d8c5ae31ca21b20fcd2d594d",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "adapters/geom/fuzz_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "4b9a9ed03bddc49ec187468978510f7920e8c811d8c5ae31ca21b20fcd2d594d",
+      "count": 1
+    }
+  ]
+}
