@@ -56,6 +56,146 @@
       "message_key": "nil-method-call",
       "source_fingerprint": "4b9a9ed03bddc49ec187468978510f7920e8c811d8c5ae31ca21b20fcd2d594d",
       "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/adapter/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/adapter/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "7f3d7bf8ef27b440804e40c901029738bd1f69e9d694f8fd2e4899995120047e",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/codecs/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "1580ea997de920c98e8146fbb36fffd43a69d838ebb01a589152298474a3f1ec",
+      "count": 4
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/codecs/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 4
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/feature/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4b5d88bbc2517414dce43c266875ad1ed80ae89e9faf909ce6773a87dbe4d629",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/feature/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 4
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/geohash/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/geohash/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "861c250ac154f9564abf1f46df68b87ff30a4b466ef962485ba6c45190472cb5",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/measurements/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4b5d88bbc2517414dce43c266875ad1ed80ae89e9faf909ce6773a87dbe4d629",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/measurements/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 5
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "examples/pgx/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "55f8d7b59799085fb05a85b0e4cab8f2c92fabde83009292d70baf7f4a9dda04",
+      "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/pgx/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/pgx/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "6b390a5f61405a48c324194b8a10feb5fbc860d7af983a79d60ba06e73c11b53",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/pgx/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "b5a87b039f974ce3431e6d9415a9305353cfe1ae5d4000310a788e697449eb39",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/polygon/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4b5d88bbc2517414dce43c266875ad1ed80ae89e9faf909ce6773a87dbe4d629",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/polygon/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/postgis/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "1580ea997de920c98e8146fbb36fffd43a69d838ebb01a589152298474a3f1ec",
+      "count": 4
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/postgis/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/quickstart/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4b5d88bbc2517414dce43c266875ad1ed80ae89e9faf909ce6773a87dbe4d629",
+      "count": 3
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "examples/quickstart/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "4c06d2005161b75f8a11aad4dae42c2b3b10f0022e63f8adcf6bc70d78f54d95",
+      "count": 3
     }
   ]
 }
