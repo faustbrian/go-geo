@@ -45,7 +45,8 @@ priority system/developer instructions remain controlling.
   static/security checks; changed hostile inputs add bounded active fuzzing.
   Cheap changed-content secret checks remain applicable to every change.
 - Mutation campaigns MUST NOT run on PRs or become required PR statuses.
-  Optional local mutation remains separate. Race/leak, fuzz, service, conformance and performance checks require
+  Optional local mutation remains separate. Race/leak, fuzz, service,
+  conformance and performance checks require
   a named risk/release boundary. Material concurrency/lifetime changes MUST
   retain targeted race/leak proof; conformance claims MUST use applicable pinned
   official fixtures and independent oracles; performance claims MUST compare
