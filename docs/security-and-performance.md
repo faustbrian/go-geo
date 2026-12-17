@@ -90,10 +90,9 @@ Run a focused two-second active smoke for the parser you change:
 go test ./wkb -run '^$' -fuzz '^FuzzDecode$' -fuzztime=2s
 ```
 
-Ordinary Go tests and base-free `make check` run deterministic seeds/corpora;
-changed-source CI selects active smoke. Use `make check-full` for the existing
-10,000-iteration campaigns and selected broader race/conformance assurance,
-not as an unconditional parser-edit prerequisite.
+Ordinary Go tests run deterministic seeds/corpora; CI also runs a
+10,000-iteration fuzz smoke for each target. Longer campaigns are not an
+unconditional parser-edit prerequisite.
 
 Checked-in corpora live below each package's `testdata/fuzz` directory. Their
 coverage and callback bounds are catalogued in

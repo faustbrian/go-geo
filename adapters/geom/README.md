@@ -34,5 +34,3 @@ See the [migration and compatibility guide](../../docs/adoption.md),
 [interoperability contract](../../docs/interoperability.md),
 [verification evidence](../../docs/verification.md), and
 [API reference](https://pkg.go.dev/github.com/faustbrian/go-geo/adapters/geom).
-The shared ecosystem conventions are documented in the
-[versioned design language](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md).

@@ -8,6 +8,13 @@ versioning.
 
 ### Changed
 
+- Run CI with this repository's own `scripts/check.sh` and standard
+  tools pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy,
+  govulncheck, gosec, gitleaks and apidiff. The repository no longer
+  depends on go-library-tools; `.golib.yaml`, `modules.json`,
+  `packages.json`, the Makefiles, the cspell setup, the API text
+  baselines, the selected-assurance workflow, `scripts/check-api.sh` and
+  the `.verification` evidence are removed.
 - Clarify source ownership, planar topology, bearing detection, codec resource
   limits and SQL CRS checks without changing runtime behavior. Reconcile current
   GEO-GEOJSON-DEC-002, GEO-OGC-DEC-002 and GEO-EPSG-DEC-001 descriptions with

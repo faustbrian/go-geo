@@ -83,9 +83,6 @@ The [verification evidence](docs/verification.md) records numerical tolerances,
 interoperability and fuzz corpora, allocation baselines, and residual risks.
 Observable standards interpretations are recorded in the
 [specification decision register](docs/specification-decisions.md).
-See the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection)
-for the shared design language this module follows.
 
 ## Behavioral contract
 
@@ -117,18 +114,8 @@ filtering, or unsupported GIS operations. `geodesy.Nearest` and
 ## Verification
 
 Use ordinary Go tests and a focused two-second active fuzz command from
-[CONTRIBUTING.md](CONTRIBUTING.md#verification). Shared checks use the public
-`golib` release and checksum declared in `.golib.yaml`:
-
-```sh
-make check
-make ci
-```
-
-Both Make routes are bounded; base-free checks run deterministic seeds/corpora,
-not active fuzz campaigns. `make ci` checks the specification register offline.
-`make check-full` retains explicit online validation, full native fuzz budgets,
-numerical conformance, interoperability and benchmarks. Coverage is diagnostic.
+[CONTRIBUTING.md](CONTRIBUTING.md#verification). `scripts/check.sh` runs the
+same checks as CI.
 Live PostgreSQL/PostGIS evidence needs the explicit `POSTGIS_DSN` environment;
 an unset DSN skips that test and is not live integration proof.
 

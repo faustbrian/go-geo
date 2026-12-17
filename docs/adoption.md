@@ -12,10 +12,9 @@ semantics, canonical encodings, typed error identity, and default resource
 limits are compatibility-relevant behavior. The minimum Go version is declared
 in `go.mod` and may increase only in a documented minor release.
 
-Before the first release, API compatibility checks compare the current module
-with the checked-in `api/baseline.txt`. Regenerate that baseline only for an
-intentional, reviewed public API change. After a release, compatibility may also
-be checked against an explicitly generated release baseline.
+CI compares the module's exported API with the pull request's base using
+apidiff (`scripts/check.sh api`); an intentional, reviewed breaking change
+declares itself with a conventional `type!:` pull request title.
 
 The canonical go-geom adapter is `github.com/faustbrian/go-geo/adapters/geom`,
 whose declared package identifier is `geogeom`. The released
